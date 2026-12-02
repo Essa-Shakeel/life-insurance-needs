@@ -1,0 +1,14 @@
+{
+  "name": "life-insurance-needs",
+  "version": "1.0.0",
+  "description": "How much term life insurance you need, using DIME and a needs-based method side by side.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "author": "Essa Shakeel (https://www.essashakeel.com)",
+  "homepage": "https://essa-shakeel.github.io/life-insurance-needs/",
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\"",
+    "start": "npx --yes serve ."
+  }
+}

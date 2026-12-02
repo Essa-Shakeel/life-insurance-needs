@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en" style="--accent:#a16207">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Life Insurance Needs · Free Open-Source Calculator</title>
+<meta name="description" content="How much term life insurance you need, using DIME and a needs-based method side by side.">
+<meta property="og:title" content="Life Insurance Needs">
+<meta property="og:description" content="How much term life insurance you need, using DIME and a needs-based method side by side.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://essa-shakeel.github.io/life-insurance-needs/">
+<meta property="og:image" content="https://essa-shakeel.github.io/life-insurance-needs/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://essa-shakeel.github.io/life-insurance-needs/assets/og.png">
+<meta name="theme-color" content="#a16207">
+<meta name="author" content="Essa Shakeel">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23a16207'/%3E%3Ctext x='16' y='22' font-size='17' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3E$%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="https://essa-shakeel.github.io/finance-100/">Finance 100</a>
+  <span class="tag">#100 · Everyday Money</span>
+  <a class="gh" href="https://github.com/Essa-Shakeel/life-insurance-needs">View source on GitHub</a>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <h1>Life Insurance Needs</h1>
+    <p class="lead">How much term life insurance you need, using DIME and a needs-based method side by side.</p>
+  </section>
+
+  <div class="grid wide">
+    <form id="inputs" class="card" autocomplete="off" onsubmit="return false">
+      <h2>Your family's numbers</h2>
+      <p class="muted">Use the household's figures. The insured's income is the one that would stop if they died. Your inputs are not sent anywhere.</p>
+      <div class="row">
+        <label class="field"><span>Annual income ($)</span><input type="number" name="income" value="72000" min="0" step="any"></label>
+        <label class="field"><span>Income to replace (%)</span><input type="number" name="replacePct" value="70" min="0" step="any"><small>Share of income the family would need.</small></label>
+      </div>
+      <div class="row">
+        <label class="field"><span>Years of income needed</span><input type="number" name="years" value="18" min="0" step="any"><small>Used by both methods.</small></label>
+        <label class="field"><span>Income growth, inflation (%)</span><input type="number" name="inflation" value="2" min="0" step="any"></label>
+        <label class="field"><span>Return on invested cash (%)</span><input type="number" name="returnRate" value="4" min="0" step="any"><small>Discount rate for the needs method.</small></label>
+      </div>
+      <div class="row">
+        <label class="field"><span>Debts, excluding mortgage ($)</span><input type="number" name="debts" value="18450" min="0" step="any"></label>
+        <label class="field"><span>Mortgage balance ($)</span><input type="number" name="mortgage" value="412000" min="0" step="any"></label>
+      </div>
+      <div class="row">
+        <label class="field"><span>Education goal, all kids ($)</span><input type="number" name="education" value="60000" min="0" step="any"></label>
+        <label class="field"><span>Final expenses ($)</span><input type="number" name="finalExp" value="15000" min="0" step="any"></label>
+      </div>
+      <div class="row">
+        <label class="field"><span>Savings and investments ($)</span><input type="number" name="savings" value="38500" min="0" step="any"></label>
+        <label class="field"><span>Life cover through work ($)</span><input type="number" name="coverage" value="150000" min="0" step="any"></label>
+      </div>
+      <div class="row">
+        <label class="field"><span>Youngest child's age</span><input type="number" name="youngestAge" value="3" min="0" step="1"></label>
+        <label class="field"><span>Age the child is independent</span><input type="number" name="independenceAge" value="21" min="0" step="1"></label>
+        <label class="field"><span>Mortgage years left</span><input type="number" name="mortgageYears" value="25" min="0" step="any"></label>
+      </div>
+    </form>
+    <section id="results" class="card" aria-live="polite">
+      <h2>Results</h2>
+      <div id="kpis" class="kpis"></div>
+      <p class="note" id="verdict"></p>
+      <h3>Both methods, line by line</h3>
+      <div id="table"></div>
+      <h3>Gross need by component</h3>
+      <div class="chart"><canvas id="chart" role="img" aria-label="Stacked bar chart comparing the gross insurance need from the DIME method and the needs-based method"></canvas></div>
+    </section>
+  </div>
+
+  <section class="card how">
+    <h2>How it works</h2>
+    <p><strong>DIME</strong> adds up Debts, Income replacement, Mortgage and Education: <code>debts + income x years + mortgage + education</code>. It is quick and does not depend on interest rates.</p>
+    <p><strong>Needs-based</strong> values the income the family would lose, not the raw total. Each year's payment is <code>income x replacement %</code>, grown by inflation, and discounted at your return rate: <code>PV = P1 x (1 - ((1 + g) / (1 + r))^n) / (r - g)</code>. It adds debts, mortgage, education and final expenses.</p>
+    <p>Both methods then subtract savings and life cover you already have. What is left is the coverage to buy. The gap between the two is the difference in that figure.</p>
+    <p>The suggested term is the earlier of two dates: the youngest child's independence age minus their current age, or the years left on the mortgage.</p>
+    <p>Limits: this ignores tax on the payout, the effect of a spouse's income, and any policy cash value. Treat the result as a starting point, and check it with a licensed advisor before you buy.</p>
+  </section>
+</main>
+<footer class="foot"><div class="wrap">
+  Built by <a href="https://www.essashakeel.com">Essa Shakeel</a> ·
+  <a href="https://github.com/Essa-Shakeel/life-insurance-needs">Source code (MIT)</a> ·
+  Part of <a href="https://essa-shakeel.github.io/finance-100/">Finance 100</a>, 100 free open-source money tools.<br>
+  Educational tool, not financial advice. Runs 100% in your browser: nothing you type is sent anywhere.
+</div></footer>
+</body>
+</html>

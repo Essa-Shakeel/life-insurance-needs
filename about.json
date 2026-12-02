@@ -1,0 +1,11 @@
+{
+  "features": [
+    "DIME method: debts, income for the years needed, mortgage and education",
+    "Needs-based method: the present value of replacing income, growing with inflation",
+    "Subtracts savings and existing life cover to show the cover still to buy",
+    "Suggests a term: until the youngest child is independent or the mortgage is paid",
+    "Side-by-side table and chart for both methods, all in your browser"
+  ],
+  "how": "DIME is `debts + income x years + mortgage + education`. The needs-based income is `PV = income x replacement % x (1 - ((1 + g) / (1 + r))^n) / (r - g)`, with `g` inflation, `r` the return rate and `n` years. Both then subtract savings and existing cover.",
+  "topics": ["life-insurance", "dime-method", "personal-finance", "family-finance", "insurance"]
+}
